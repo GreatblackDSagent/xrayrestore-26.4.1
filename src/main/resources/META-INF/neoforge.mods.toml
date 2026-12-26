@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[13,)"
+license="MIT"
+[[mods]]
+modId="xrayrestore"
+version="1.0.0-mc26.4.1"
+displayName="XrayRestore (26.4.1 camera-inside-block see-through)"
+authors="GreatblackDSagent"
+description='''Restores seeing through blocks when the camera is inside a solid block in Minecraft 26.4.1 (e.g. Tweakeroo Free Camera). Cancels LevelExtractor.getViewBlockingStateAndPos; client-side, standalone, does not modify Tweakeroo.'''
+[[mixins]]
+config="xrayrestore.mixins.json"
+
+[[dependencies.xrayrestore]]
+modId="neoforge"
+type="required"
+versionRange="[26.4,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.xrayrestore]]
+modId="minecraft"
+type="required"
+versionRange="[26.4,26.5)"
+ordering="NONE"
+side="BOTH"

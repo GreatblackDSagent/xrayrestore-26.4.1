@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.greatblack.xrayrestore.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "mixins": [],
+  "client": ["LevelExtractorMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
