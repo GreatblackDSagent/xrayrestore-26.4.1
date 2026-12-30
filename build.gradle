@@ -9,6 +9,15 @@ base { archivesName = mod_id }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    implementation "team.cagayakegirls.mafglib:mafglib:${malilib_version}"
+}
+
 neoForge {
     version = project.neo_version
     runs {
@@ -18,5 +27,3 @@ neoForge {
         "${mod_id}" { sourceSet(sourceSets.main) }
     }
 }
-
-repositories { mavenCentral() }

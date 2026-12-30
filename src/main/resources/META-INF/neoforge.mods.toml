@@ -3,10 +3,10 @@ loaderVersion="[13,)"
 license="MIT"
 [[mods]]
 modId="xrayrestore"
-version="1.0.0-mc26.4.1"
-displayName="XrayRestore (26.4.1 camera-inside-block see-through)"
+version="2.0.0-mc26.4.1"
+displayName="XrayRestore"
 authors="GreatblackDSagent"
-description='''Restores seeing through blocks when the camera is inside a solid block in Minecraft 26.4.1 (e.g. Tweakeroo Free Camera). Cancels LevelExtractor.getViewBlockingStateAndPos; client-side, standalone, does not modify Tweakeroo.'''
+description='''Masa-style client tweak mod for Minecraft 26.4.1 / NeoForge 26.4.1.5-beta. Restores camera-inside-block see-through (e.g. Tweakeroo Free Camera) with a config screen, and adds a configurable auto-reconnect after server disconnects.'''
 [[mixins]]
 config="xrayrestore.mixins.json"
 
@@ -23,3 +23,10 @@ type="required"
 versionRange="[26.4,26.5)"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.xrayrestore]]
+modId="mafglib"
+type="required"
+versionRange="[0.4,)"
+ordering="AFTER"
+side="CLIENT"

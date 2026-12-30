@@ -1,5 +1,6 @@
-package dev.greatblack.xrayrestore.mixin;
+package fi.dy.masa.xrayrestore.mixin;
 
+import fi.dy.masa.xrayrestore.config.Configs;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.extract.LevelExtractor;
@@ -11,12 +12,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** 26.4.1 uses this helper to fill the local player render state with the block that blocks the view.
- *  Returning null at HEAD restores the old camera-inside-block see-through behaviour. */
+/** Minecraft 26.4.1 uses this helper to fill the local player render state with the block blocking the view.
+ *  Returning null at HEAD restores camera-inside-block see-through (e.g. Tweakeroo Free Camera). */
 @Mixin(LevelExtractor.class)
 public abstract class LevelExtractorMixin {
     @Inject(method = "getViewBlockingStateAndPos", at = @At("HEAD"), cancellable = true)
     private static void xrayrestore$disableViewBlocking(LocalPlayer player, Frustum frustum, CallbackInfoReturnable<Pair<BlockState, BlockPos>> cir) {
-        cir.setReturnValue(null);
+        if (Configs.Generic.XRAY_RESTORE_ENABLED.getBooleanValue()) {
+            cir.setReturnValue(null);
+        }
     }
 }

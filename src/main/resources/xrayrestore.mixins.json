@@ -1,9 +1,9 @@
 {
   "required": true,
-  "package": "dev.greatblack.xrayrestore.mixin",
+  "package": "fi.dy.masa.xrayrestore.mixin",
   "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
   "mixins": [],
-  "client": ["LevelExtractorMixin"],
+  "client": ["LevelExtractorMixin", "MinecraftMixin", "ClientPacketListenerMixin"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -1,0 +1,9 @@
+{
+  "xrayrestore.gui.title.configs": "XrayRestore 配置 - %s",
+  "xrayrestore.config.generic.name.xrayRestoreEnabled": "启用方块透视（摄像机在方块内）",
+  "xrayrestore.config.generic.comment.xrayRestoreEnabled": "恢复 Minecraft 26.4.1 中摄像机位于实心方块内部时透过方块观察的旧行为（例如 Tweakeroo 的自由摄像机）。",
+  "xrayrestore.config.generic.name.autoReconnectEnabled": "自动重连",
+  "xrayrestore.config.generic.comment.autoReconnectEnabled": "服务器断开连接界面出现后，自动重新连接上一次进入的服务器。",
+  "xrayrestore.config.generic.name.autoReconnectIntervalSeconds": "自动重连间隔（秒）",
+  "xrayrestore.config.generic.comment.autoReconnectIntervalSeconds": "断开后等待多少秒再重连。范围：1 到 300 秒。"
+}
