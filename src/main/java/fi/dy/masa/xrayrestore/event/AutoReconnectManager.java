@@ -28,6 +28,13 @@ public class AutoReconnectManager implements IClientTickHandler {
         }
     }
 
+    /** Called before a connection attempt, so a failed attempt still retries the server that was just chosen. */
+    public void onConnectAttempt(ServerData server) {
+        if (server != null) {
+            this.lastServer = server;
+        }
+    }
+
     public void onScreenChanged(Minecraft mc, Screen screen) {
         if (screen instanceof DisconnectedScreen) {
             if (!Configs.Generic.AUTO_RECONNECT_ENABLED.getBooleanValue()) {

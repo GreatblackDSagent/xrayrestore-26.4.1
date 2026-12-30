@@ -4,6 +4,6 @@
   "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
   "mixins": [],
-  "client": ["LevelExtractorMixin", "MinecraftMixin", "ClientPacketListenerMixin"],
+  "client": ["LevelExtractorMixin", "MinecraftMixin", "ClientPacketListenerMixin", "ConnectScreenMixin"],
   "injectors": { "defaultRequire": 1 }
 }
