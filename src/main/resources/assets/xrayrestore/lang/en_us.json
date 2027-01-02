@@ -15,5 +15,16 @@
   "xrayrestore.config.generic.name.containerWhitelist": "Container Whitelist",
   "xrayrestore.config.generic.comment.containerWhitelist": "Block IDs allowed for through-block container access. Empty = all containers. Example: minecraft:chest, minecraft:ender_chest.",
   "xrayrestore.config.generic.name.containerBlacklist": "Container Blacklist",
-  "xrayrestore.config.generic.comment.containerBlacklist": "Block IDs denied for through-block container access. Blacklist wins over whitelist. Example: minecraft:hopper."
+  "xrayrestore.config.generic.comment.containerBlacklist": "Block IDs denied for through-block container access. Blacklist wins over whitelist. Example: minecraft:hopper.",
+  "xrayrestore.hotkeys.category.hotkeys": "XrayRestore Hotkeys",
+  "xrayrestore.config.hotkeys.name.openConfigGui": "Open XrayRestore Config Screen",
+  "xrayrestore.config.hotkeys.comment.openConfigGui": "Opens the XrayRestore configuration screen. Default: unbound.",
+  "xrayrestore.config.hotkeys.name.toggleXrayRestore": "Toggle Block See-Through",
+  "xrayrestore.config.hotkeys.comment.toggleXrayRestore": "Toggle the camera-inside-block see-through feature. Default: unbound.",
+  "xrayrestore.config.hotkeys.name.toggleAutoReconnect": "Toggle Auto Reconnect",
+  "xrayrestore.config.hotkeys.comment.toggleAutoReconnect": "Toggle automatic reconnection after server disconnect. Default: unbound.",
+  "xrayrestore.config.hotkeys.name.toggleContainerInteraction": "Toggle Container Access Through Blocks",
+  "xrayrestore.config.hotkeys.comment.toggleContainerInteraction": "Toggle through-block container access. Default: unbound.",
+  "xrayrestore.config.hotkeys.name.toggleContainerHighlight": "Toggle Container Highlight",
+  "xrayrestore.config.hotkeys.comment.toggleContainerHighlight": "Toggle the always-on-top box around reachable containers. Default: unbound."
 }

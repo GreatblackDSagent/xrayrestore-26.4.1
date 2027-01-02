@@ -1,10 +1,12 @@
 package fi.dy.masa.xrayrestore.gui;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.xrayrestore.Reference;
 import fi.dy.masa.xrayrestore.config.Configs;
+import fi.dy.masa.xrayrestore.config.Hotkeys;
 
 public class GuiConfigs extends GuiConfigsBase {
     public GuiConfigs() {
@@ -13,6 +15,9 @@ public class GuiConfigs extends GuiConfigsBase {
 
     @Override
     public List<ConfigOptionWrapper> getConfigs() {
-        return ConfigOptionWrapper.createFor(Configs.OPTIONS);
+        List<ConfigOptionWrapper> configs = new ArrayList<>();
+        configs.addAll(ConfigOptionWrapper.createFor(Configs.OPTIONS));
+        configs.addAll(ConfigOptionWrapper.createFor(Hotkeys.HOTKEY_LIST));
+        return configs;
     }
 }

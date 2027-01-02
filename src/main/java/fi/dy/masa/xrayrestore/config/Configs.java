@@ -24,10 +24,10 @@ public class Configs implements IConfigHandler {
 
     public static class Generic {
         public static final ConfigBoolean XRAY_RESTORE_ENABLED = new ConfigBoolean("xrayRestoreEnabled", true).apply(GENERIC_KEY);
-        public static final ConfigBoolean AUTO_RECONNECT_ENABLED = new ConfigBoolean("autoReconnectEnabled", true).apply(GENERIC_KEY);
+        public static final ConfigBoolean AUTO_RECONNECT_ENABLED = new ConfigBoolean("autoReconnectEnabled", false).apply(GENERIC_KEY);
         public static final ConfigInteger AUTO_RECONNECT_INTERVAL_SECONDS = new ConfigInteger("autoReconnectIntervalSeconds", 5, 1, 300).apply(GENERIC_KEY);
-        public static final ConfigBoolean CONTAINER_INTERACTION_ENABLED = new ConfigBoolean("containerInteractionEnabled", true).apply(GENERIC_KEY);
-        public static final ConfigBoolean CONTAINER_HIGHLIGHT_ENABLED = new ConfigBoolean("containerHighlightEnabled", true).apply(GENERIC_KEY);
+        public static final ConfigBoolean CONTAINER_INTERACTION_ENABLED = new ConfigBoolean("containerInteractionEnabled", false).apply(GENERIC_KEY);
+        public static final ConfigBoolean CONTAINER_HIGHLIGHT_ENABLED = new ConfigBoolean("containerHighlightEnabled", false).apply(GENERIC_KEY);
         public static final ConfigColor CONTAINER_HIGHLIGHT_COLOR = new ConfigColor("containerHighlightColor", "#FFFFC000").apply(GENERIC_KEY);
         public static final ConfigStringList CONTAINER_WHITELIST = new ConfigStringList("containerWhitelist", ImmutableList.of()).apply(GENERIC_KEY);
         public static final ConfigStringList CONTAINER_BLACKLIST = new ConfigStringList("containerBlacklist", ImmutableList.of()).apply(GENERIC_KEY);

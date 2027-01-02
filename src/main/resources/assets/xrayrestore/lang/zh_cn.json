@@ -15,5 +15,16 @@
   "xrayrestore.config.generic.name.containerWhitelist": "容器白名单",
   "xrayrestore.config.generic.comment.containerWhitelist": "允许穿墙操作的容器方块 ID；留空表示所有容器。例如 minecraft:chest、minecraft:ender_chest。",
   "xrayrestore.config.generic.name.containerBlacklist": "容器黑名单",
-  "xrayrestore.config.generic.comment.containerBlacklist": "禁止穿墙操作的容器方块 ID；黑名单优先于白名单。例如 minecraft:hopper。"
+  "xrayrestore.config.generic.comment.containerBlacklist": "禁止穿墙操作的容器方块 ID；黑名单优先于白名单。例如 minecraft:hopper。",
+  "xrayrestore.hotkeys.category.hotkeys": "XrayRestore 快捷键",
+  "xrayrestore.config.hotkeys.name.openConfigGui": "打开 XrayRestore 配置界面",
+  "xrayrestore.config.hotkeys.comment.openConfigGui": "打开 XrayRestore 配置界面。默认为空（未绑定）。",
+  "xrayrestore.config.hotkeys.name.toggleXrayRestore": "切换方块透视",
+  "xrayrestore.config.hotkeys.comment.toggleXrayRestore": "切换摄像机在方块内部时的透视功能。默认为空（未绑定）。",
+  "xrayrestore.config.hotkeys.name.toggleAutoReconnect": "切换自动重连",
+  "xrayrestore.config.hotkeys.comment.toggleAutoReconnect": "切换服务器断开后的自动重连。默认为空（未绑定）。",
+  "xrayrestore.config.hotkeys.name.toggleContainerInteraction": "切换穿透方块操作容器",
+  "xrayrestore.config.hotkeys.comment.toggleContainerInteraction": "切换手长范围内隔方块操作容器。默认为空（未绑定）。",
+  "xrayrestore.config.hotkeys.name.toggleContainerHighlight": "切换容器高亮",
+  "xrayrestore.config.hotkeys.comment.toggleContainerHighlight": "切换手长范围内可操作容器的置顶方框高亮。默认为空（未绑定）。"
 }
