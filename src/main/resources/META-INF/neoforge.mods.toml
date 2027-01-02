@@ -3,7 +3,7 @@ loaderVersion="[13,)"
 license="MIT"
 [[mods]]
 modId="xrayrestore"
-version="2.0.1-mc26.4.1"
+version="2.1.0-mc26.4.1"
 displayName="XrayRestore"
 authors="GreatblackDSagent"
 description='''Masa-style client tweak mod for Minecraft 26.4.1 / NeoForge 26.4.1.5-beta. Restores camera-inside-block see-through (e.g. Tweakeroo Free Camera) with a config screen, and adds a configurable auto-reconnect after server disconnects.'''

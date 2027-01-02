@@ -5,5 +5,15 @@
   "xrayrestore.config.generic.name.autoReconnectEnabled": "自动重连",
   "xrayrestore.config.generic.comment.autoReconnectEnabled": "服务器断开连接界面出现后，自动重新连接上一次进入的服务器。",
   "xrayrestore.config.generic.name.autoReconnectIntervalSeconds": "自动重连间隔（秒）",
-  "xrayrestore.config.generic.comment.autoReconnectIntervalSeconds": "断开后等待多少秒再重连。范围：1 到 300 秒。"
+  "xrayrestore.config.generic.comment.autoReconnectIntervalSeconds": "断开后等待多少秒再重连。范围：1 到 300 秒。",
+  "xrayrestore.config.generic.name.containerInteractionEnabled": "穿透方块操作容器",
+  "xrayrestore.config.generic.comment.containerInteractionEnabled": "允许在手长范围内隔着其它方块选中并打开容器（箱子、木桶、漏斗、潜影盒、熔炉等）；末影箱也支持。",
+  "xrayrestore.config.generic.name.containerHighlightEnabled": "高亮范围内可操作容器",
+  "xrayrestore.config.generic.comment.containerHighlightEnabled": "在手长范围内的每个可操作容器方块网格上绘制方框，并置于顶层显示。",
+  "xrayrestore.config.generic.name.containerHighlightColor": "容器高亮颜色",
+  "xrayrestore.config.generic.comment.containerHighlightColor": "容器方框的 ARGB 颜色（#AARRGGBB）。",
+  "xrayrestore.config.generic.name.containerWhitelist": "容器白名单",
+  "xrayrestore.config.generic.comment.containerWhitelist": "允许穿墙操作的容器方块 ID；留空表示所有容器。例如 minecraft:chest、minecraft:ender_chest。",
+  "xrayrestore.config.generic.name.containerBlacklist": "容器黑名单",
+  "xrayrestore.config.generic.comment.containerBlacklist": "禁止穿墙操作的容器方块 ID；黑名单优先于白名单。例如 minecraft:hopper。"
 }

@@ -5,5 +5,15 @@
   "xrayrestore.config.generic.name.autoReconnectEnabled": "Auto Reconnect",
   "xrayrestore.config.generic.comment.autoReconnectEnabled": "Automatically reconnect to the last server after a server disconnect screen appears.",
   "xrayrestore.config.generic.name.autoReconnectIntervalSeconds": "Auto Reconnect Interval (seconds)",
-  "xrayrestore.config.generic.comment.autoReconnectIntervalSeconds": "Delay before reconnecting to the last server. Range: 1 to 300 seconds."
+  "xrayrestore.config.generic.comment.autoReconnectIntervalSeconds": "Delay before reconnecting to the last server. Range: 1 to 300 seconds.",
+  "xrayrestore.config.generic.name.containerInteractionEnabled": "Access Containers Through Blocks",
+  "xrayrestore.config.generic.comment.containerInteractionEnabled": "Allow picking and opening containers (chests, barrels, hoppers, shulker boxes, furnaces, etc.) within the player's block interaction range even if other blocks are in the way. Ender chests are supported too.",
+  "xrayrestore.config.generic.name.containerHighlightEnabled": "Highlight Reachable Containers",
+  "xrayrestore.config.generic.comment.containerHighlightEnabled": "Draw a box on every operable container within reach, always rendered on top.",
+  "xrayrestore.config.generic.name.containerHighlightColor": "Container Highlight Color",
+  "xrayrestore.config.generic.comment.containerHighlightColor": "ARGB color (#AARRGGBB) of the container highlight box.",
+  "xrayrestore.config.generic.name.containerWhitelist": "Container Whitelist",
+  "xrayrestore.config.generic.comment.containerWhitelist": "Block IDs allowed for through-block container access. Empty = all containers. Example: minecraft:chest, minecraft:ender_chest.",
+  "xrayrestore.config.generic.name.containerBlacklist": "Container Blacklist",
+  "xrayrestore.config.generic.comment.containerBlacklist": "Block IDs denied for through-block container access. Blacklist wins over whitelist. Example: minecraft:hopper."
 }
