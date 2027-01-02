@@ -1,29 +1,36 @@
 plugins {
-    id 'java'
-    id 'net.neoforged.moddev' version '2.0.150'
+    id 'fabric-loom' version '1.18-SNAPSHOT'
 }
 
-version = mod_version
-group = mod_group_id
-base { archivesName = mod_id }
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+version = project.mod_version
+group = project.mod_group_id
+base { archivesName = "xrayrestore-fabric-${project.minecraft_version}" }
 
 repositories {
-    mavenLocal()
+    maven { url = 'https://masa.dy.fi/maven/sakura-ryoko'
+        content { includeGroupAndSubgroups('fi.dy.masa') }
+    }
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+    maven { url = 'https://maven.fallenbreath.me/releases' }
+    maven { url = 'https://api.modrinth.com/maven' }
     mavenCentral()
 }
 
 dependencies {
-    implementation "team.cagayakegirls.mafglib:mafglib:${malilib_version}"
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    modImplementation "fi.dy.masa.malilib:malilib-fabric-${project.minecraft_version}:${project.malilib_version}"
+    modCompileOnly "com.terraformersmc:modmenu:${project.mod_menu_version}"
 }
 
-neoForge {
-    version = project.neo_version
+loom {
     runs {
         client { client() }
     }
-    mods {
-        "${mod_id}" { sourceSet(sourceSets.main) }
-    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
 }

@@ -9,14 +9,9 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 25
+          java-version: 21
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Install Mafglib 0.6.4 for MC 26.4.1
-        run: |
-          mkdir -p "$HOME/.m2/repository/team/cagayakegirls/mafglib/mafglib/0.6.4+mc26.4.1"
-          curl -fsSL -o "$HOME/.m2/repository/team/cagayakegirls/mafglib/mafglib/0.6.4+mc26.4.1/mafglib-0.6.4+mc26.4.1.jar" "https://github.com/GreatblackDSagent/malilib-neoforge/releases/download/v0.6.4-mc26.4.1/mafglib-0.6.4-mc26.4.1.jar"
-          curl -fsSL -o "$HOME/.m2/repository/team/cagayakegirls/mafglib/mafglib/0.6.4+mc26.4.1/mafglib-0.6.4+mc26.4.1.pom" "https://github.com/GreatblackDSagent/malilib-neoforge/releases/download/v0.6.4-mc26.4.1/mafglib-0.6.4-mc26.4.1.pom"
       - name: Build
         run: chmod +x gradlew && ./gradlew build --console=plain
       - name: Upload artifacts
