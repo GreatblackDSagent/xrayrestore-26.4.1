@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "xrayrestore",
+  "name": "XrayRestore",
+  "version": "2.2.0",
+  "description": "Restores camera-inside-block see-through, adds reachable container access through blocks, auto reconnect and Mafglib config GUI.",
+  "authors": [
+    "GreatblackDSagent"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "fi.dy.masa.xrayrestore.XrayRestore"
+    ],
+    "modmenu": [
+      "fi.dy.masa.xrayrestore.compat.modmenu.ModMenuImpl"
+    ]
+  },
+  "mixins": [
+    "xrayrestore.mixins.json"
+  ],
+  "depends": {
+    "minecraft": ">=26.4 <26.5",
+    "malilib": ">=0.31.1-"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
