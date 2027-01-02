@@ -56,15 +56,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          VERSION=$(grep '^mod_version=' src-main/gradle.properties | cut -d= -f2 | tr -d '\r')
+          V_MAIN=$(grep '^mod_version=' src-main/gradle.properties | cut -d= -f2 | tr -d '\r')
           V_FAB264=$(grep '^mod_version=' src-fabric264/gradle.properties | cut -d= -f2 | tr -d '\r')
           V_FAB121=$(grep '^mod_version=' src-fabric12111/gradle.properties | cut -d= -f2 | tr -d '\r')
-          TAG="v${VERSION}"
+          BASE_VERSION="${V_MAIN%-mc*}"
+          TAG="v${BASE_VERSION}"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $TAG already exists; skipping."
             exit 0
           fi
-          JAR_MAIN="src-main/build/libs/xrayrestore-${VERSION}-mc26.4.1.jar"
+          JAR_MAIN="src-main/build/libs/xrayrestore-${V_MAIN}.jar"
           JAR_FAB264="src-fabric264/build/libs/xrayrestore-fabric-26.4.1-${V_FAB264}.jar"
           JAR_FAB121="src-fabric12111/build/libs/xrayrestore-fabric-1.21.11-${V_FAB121}.jar"
           ls -l "$JAR_MAIN" "$JAR_FAB264" "$JAR_FAB121"
@@ -75,7 +76,7 @@ jobs:
           {
             echo "Automated release ${TAG} built by GitHub Actions."
             echo
-            echo "- NeoForge main: xrayrestore ${VERSION}"
+            echo "- NeoForge main: xrayrestore ${V_MAIN}"
             echo "- Fabric 26.4.1: xrayrestore ${V_FAB264}"
             echo "- Fabric 1.21.11: xrayrestore ${V_FAB121}"
             echo
@@ -86,4 +87,4 @@ jobs:
             echo
             echo "See the README in the repository for dependencies and config details. Builds are compile-verified by CI, not runtime-tested."
           } > "$NOTES"
-          gh release create "$TAG" "$JAR_MAIN" "$JAR_FAB264" "$JAR_FAB121" --repo "$GITHUB_REPOSITORY" --target "$MAIN_SHA" --title "XrayRestore ${VERSION}" --notes-file "$NOTES"
+          gh release create "$TAG" "$JAR_MAIN" "$JAR_FAB264" "$JAR_FAB121" --repo "$GITHUB_REPOSITORY" --target "$MAIN_SHA" --title "XrayRestore ${BASE_VERSION}" --notes-file "$NOTES"
