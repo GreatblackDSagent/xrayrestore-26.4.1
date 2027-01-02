@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "xrayrestore",
   "name": "XrayRestore",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Restores camera-inside-block see-through, adds reachable container access through blocks, auto reconnect and Mafglib config GUI.",
   "authors": [
     "GreatblackDSagent"
