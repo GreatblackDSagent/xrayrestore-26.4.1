@@ -2,6 +2,7 @@ package fi.dy.masa.xrayrestore.event;
 
 import fi.dy.masa.malilib.interfaces.IClientTickHandler;
 import fi.dy.masa.xrayrestore.config.Configs;
+import fi.dy.masa.xrayrestore.mixin.DisconnectedScreenAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
@@ -14,7 +15,7 @@ public class AutoReconnectManager implements IClientTickHandler {
     private static final AutoReconnectManager INSTANCE = new AutoReconnectManager();
 
     private ServerData lastServer;
-    private Screen disconnectScreen;
+    private Screen reconnectParent;
     private long reconnectAtMs;
     private boolean pending;
 
@@ -47,7 +48,11 @@ public class AutoReconnectManager implements IClientTickHandler {
                 return;
             }
             this.lastServer = data;
-            this.disconnectScreen = screen;
+            // Keep the screen that was underneath the DisconnectedScreen (server list / title screen),
+            // not the DisconnectedScreen itself. Passing the latter as the ConnectScreen parent caused
+            // failed reconnect attempts to stack DisconnectedScreen -> DisconnectedScreen -> ...
+            Screen parent = ((DisconnectedScreenAccessor) screen).xrayrestore$getParent();
+            this.reconnectParent = parent != null ? parent : screen;
             long delaySec = Math.max(1, Configs.Generic.AUTO_RECONNECT_INTERVAL_SECONDS.getIntegerValue());
             this.reconnectAtMs = System.currentTimeMillis() + delaySec * 1000L;
             this.pending = true;
@@ -59,7 +64,7 @@ public class AutoReconnectManager implements IClientTickHandler {
 
     private void cancel() {
         this.pending = false;
-        this.disconnectScreen = null;
+        this.reconnectParent = null;
     }
 
     @Override
@@ -75,9 +80,9 @@ public class AutoReconnectManager implements IClientTickHandler {
             return;
         }
         ServerData data = this.lastServer;
-        Screen parent = this.disconnectScreen;
+        Screen parent = this.reconnectParent;
         this.pending = false;
-        this.disconnectScreen = null;
+        this.reconnectParent = null;
         if (data == null || parent == null) {
             return;
         }
