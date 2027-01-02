@@ -1,7 +1,7 @@
 {
   "xrayrestore.gui.title.configs": "XrayRestore Configs - %s",
   "xrayrestore.config.generic.name.xrayRestoreEnabled": "Enable Block See-Through (Xray)",
-  "xrayrestore.config.generic.comment.xrayRestoreEnabled": "Restores seeing through blocks when the camera is inside a solid block in Minecraft 26.4.1 (e.g. Tweakeroo Free Camera).",
+  "xrayrestore.config.generic.comment.xrayRestoreEnabled": "Restores seeing through blocks when the camera is inside a solid block in Minecraft 26.4.1 (e.g. Tweakeroo Free Camera). Note: vanilla 1.21.11 does not have the 26.4 view-blocking change, so on this branch the old behaviour is already present and this toggle is a compatibility no-op.",
   "xrayrestore.config.generic.name.autoReconnectEnabled": "Auto Reconnect",
   "xrayrestore.config.generic.comment.autoReconnectEnabled": "Automatically reconnect to the last server after a server disconnect screen appears.",
   "xrayrestore.config.generic.name.autoReconnectIntervalSeconds": "Auto Reconnect Interval (seconds)",

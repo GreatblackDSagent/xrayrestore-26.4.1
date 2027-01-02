@@ -1,7 +1,7 @@
 {
   "xrayrestore.gui.title.configs": "XrayRestore 配置 - %s",
   "xrayrestore.config.generic.name.xrayRestoreEnabled": "启用方块透视（摄像机在方块内）",
-  "xrayrestore.config.generic.comment.xrayRestoreEnabled": "恢复 Minecraft 26.4.1 中摄像机位于实心方块内部时透过方块观察的旧行为（例如 Tweakeroo 的自由摄像机）。",
+  "xrayrestore.config.generic.comment.xrayRestoreEnabled": "恢复 Minecraft 26.4.1 中摄像机位于实心方块内部时透过方块观察的旧行为（例如 Tweakeroo 的自由摄像机）。注意：原版 1.21.11 没有 26.4 的 view-blocking 改动，本分支此旧行为本来就有，所以这个开关在 1.21.11 上是兼容性 no-op。",
   "xrayrestore.config.generic.name.autoReconnectEnabled": "自动重连",
   "xrayrestore.config.generic.comment.autoReconnectEnabled": "服务器断开连接界面出现后，自动重新连接上一次进入的服务器。",
   "xrayrestore.config.generic.name.autoReconnectIntervalSeconds": "自动重连间隔（秒）",
