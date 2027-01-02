@@ -1,0 +1,89 @@
+name: release
+on:
+  workflow_run:
+    workflows: ["build"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          path: src-main
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 1
+      - name: Checkout Fabric 26.4.1
+        uses: actions/checkout@v4
+        with:
+          path: src-fabric264
+          ref: fabric/26.4.1
+          fetch-depth: 1
+      - name: Checkout Fabric 1.21.11
+        uses: actions/checkout@v4
+        with:
+          path: src-fabric12111
+          ref: fabric/1.21.11
+          fetch-depth: 1
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Install Mafglib 0.6.4 for NeoForge 26.4.1 build
+        run: |
+          mkdir -p "$HOME/.m2/repository/team/cagayakegirls/mafglib/mafglib/0.6.4+mc26.4.1"
+          curl -fsSL -o "$HOME/.m2/repository/team/cagayakegirls/mafglib/mafglib/0.6.4+mc26.4.1/mafglib-0.6.4+mc26.4.1.jar" "https://github.com/GreatblackDSagent/malilib-neoforge/releases/download/v0.6.4-mc26.4.1/mafglib-0.6.4-mc26.4.1.jar"
+          curl -fsSL -o "$HOME/.m2/repository/team/cagayakegirls/mafglib/mafglib/0.6.4+mc26.4.1/mafglib-0.6.4+mc26.4.1.pom" "https://github.com/GreatblackDSagent/malilib-neoforge/releases/download/v0.6.4-mc26.4.1/mafglib-0.6.4-mc26.4.1.pom"
+      - name: Build NeoForge main
+        run: cd src-main && chmod +x gradlew && ./gradlew build --console=plain
+      - name: Build Fabric 26.4.1
+        run: cd src-fabric264 && chmod +x gradlew && ./gradlew build --console=plain
+      - name: Build Fabric 1.21.11
+        run: cd src-fabric12111 && chmod +x gradlew && ./gradlew build --console=plain
+      - name: Publish release if version is new
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION=$(grep '^mod_version=' src-main/gradle.properties | cut -d= -f2 | tr -d '\r')
+          V_FAB264=$(grep '^mod_version=' src-fabric264/gradle.properties | cut -d= -f2 | tr -d '\r')
+          V_FAB121=$(grep '^mod_version=' src-fabric12111/gradle.properties | cut -d= -f2 | tr -d '\r')
+          TAG="v${VERSION}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+            exit 0
+          fi
+          JAR_MAIN="src-main/build/libs/xrayrestore-${VERSION}-mc26.4.1.jar"
+          JAR_FAB264="src-fabric264/build/libs/xrayrestore-fabric-26.4.1-${V_FAB264}.jar"
+          JAR_FAB121="src-fabric12111/build/libs/xrayrestore-fabric-1.21.11-${V_FAB121}.jar"
+          ls -l "$JAR_MAIN" "$JAR_FAB264" "$JAR_FAB121"
+          MAIN_SHA=$(git -C src-main rev-parse HEAD)
+          SHA264=$(git -C src-fabric264 rev-parse HEAD)
+          SHA121=$(git -C src-fabric12111 rev-parse HEAD)
+          NOTES=$(mktemp)
+          {
+            echo "Automated release ${TAG} built by GitHub Actions."
+            echo
+            echo "- NeoForge main: xrayrestore ${VERSION}"
+            echo "- Fabric 26.4.1: xrayrestore ${V_FAB264}"
+            echo "- Fabric 1.21.11: xrayrestore ${V_FAB121}"
+            echo
+            echo "Source commits:"
+            echo "- main: ${MAIN_SHA}"
+            echo "- fabric/26.4.1: ${SHA264}"
+            echo "- fabric/1.21.11: ${SHA121}"
+            echo
+            echo "See the README in the repository for dependencies and config details. Builds are compile-verified by CI, not runtime-tested."
+          } > "$NOTES"
+          gh release create "$TAG" "$JAR_MAIN" "$JAR_FAB264" "$JAR_FAB121" --repo "$GITHUB_REPOSITORY" --target "$MAIN_SHA" --title "XrayRestore ${VERSION}" --notes-file "$NOTES"
