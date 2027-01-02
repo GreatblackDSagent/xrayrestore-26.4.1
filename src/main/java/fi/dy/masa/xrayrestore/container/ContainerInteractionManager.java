@@ -100,7 +100,7 @@ public class ContainerInteractionManager implements IClientTickHandler {
             if (shape.isEmpty()) {
                 continue;
             }
-            BlockHitResult hit = shape.clip(eye, end, pos);
+            BlockHitResult hit = shape.clip(eye, end, pos.immutable());
             if (hit == null) {
                 continue;
             }
@@ -138,7 +138,7 @@ public class ContainerInteractionManager implements IClientTickHandler {
                 if (!isOperableContainer(mc, pos, state)) {
                     continue;
                 }
-                Gizmos.cuboid(pos, style).setAlwaysOnTop();
+                Gizmos.cuboid(pos.immutable(), style).setAlwaysOnTop();
             }
         }
     }
